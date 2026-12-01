@@ -1,0 +1,60 @@
+{
+  "name": "guy-pro",
+  "version": "0.1.0",
+  "description": "GUY PRO: zero-knowledge password manager. One Master Password. Complete Digital Protection.",
+  "main": "src/main.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "author": "Hajj Abdul Hakim",
+  "scripts": {
+    "start": "electron .",
+    "serve": "node tools/serve.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "node --test test/e2e/*.test.mjs",
+    "dist:win": "electron-builder --win nsis zip --x64"
+  },
+  "devDependencies": {
+    "electron": "38.8.6",
+    "electron-builder": "26.0.12",
+    "hash-wasm": "4.13.0",
+    "png-to-ico": "^3.0.2",
+    "zxcvbn": "4.4.2"
+  },
+  "build": {
+    "appId": "app.guypro.desktop",
+    "productName": "GUY PRO",
+    "copyright": "Copyright \u00a9 2026 Gayira Ibrahim",
+    "files": [
+      "src/**",
+      "app/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "GUY-PRO-${version}-win-x64.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "GUY-PRO-Setup-${version}.exe",
+      "shortcutName": "GUY PRO"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "grantFileProtocolExtraPrivileges": false
+    },
+    "asar": true
+  }
+}

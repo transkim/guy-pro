@@ -1,0 +1,11 @@
+{
+  "appId": "app.guypro.vault",
+  "appName": "GUY PRO",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": { "androidScheme": "https" }
+}
